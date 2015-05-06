@@ -22,7 +22,7 @@ $ sudo /etc/init.d/dictd restart # sudo /etc/rc.d/dictd restart
 
 # Fuentes #
 
-El código (_Bash_ y _Ruby_) están en el repositorio:
+El código (requisitios: _bash_/_ruby_) está en el repositorio:
 
 ```
 $ git clone https://github.com/tokland/tokland/
