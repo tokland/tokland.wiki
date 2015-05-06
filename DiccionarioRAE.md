@@ -26,12 +26,7 @@ El código (_Bash_ y _Ruby_) están en el repositorio:
 
 ```
 $ git clone https://github.com/tokland/tokland/
-$ cd tokland/rae
-$ bash download_by_id.sh
-$ ruby process_html.rb
-$ bash generate_dicd.sh
+$ wget http://dirae.es/static/lemario-20110414.txt
+$ bash download_from_words_list.sh lemario-20110414.txt html
+$ bash generate.sh html drae
 ```
-
-# Miscelánea #
-
-  * Aquí tienes una lista de palabras extraída del diccionario: [words.txt](https://github.com/tokland/tokland/blob/master/rae/words.txt)
