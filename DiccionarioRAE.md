@@ -13,9 +13,9 @@ https://github.com/tokland/tokland/releases
 Instrucciones para sistemas operativos UNIX:
 
 ```
-$ wget https://github.com/tokland/tokland/releases/download/1.0/drae-dict-201205-2.tar.gz
-$ tar xvzf drae-dictd-2012_05.tgz
-$ sudo cp drae.index drae.dict.dz /usr/share/dictd/
+$ wget https://github.com/tokland/tokland/releases/download/1.1/drae-dict-201505.tar.gz
+$ tar xvzf drae-dict-201505.tar.gz
+$ sudo cp drae* /usr/share/dictd/
 $ sudo dictdconfig --write # Necesario en algunas distros (Debian/Ubuntu)
 $ sudo /etc/init.d/dictd restart # sudo /etc/rc.d/dictd restart 
 ```
@@ -29,5 +29,5 @@ $ git clone https://github.com/tokland/tokland/
 $ cd tokland/rae
 $ wget http://dirae.es/static/lemario-20110414.txt
 $ bash download_from_words_list.sh lemario-20110414.txt html
-$ bash generate.sh html drae-VERSION
+$ bash generate.sh html drae
 ```
