@@ -6,9 +6,9 @@ Those are some of the projects and scripts I've developed over the years. Unless
 
 ## Type-ahead-find extension for Chrome/Chromium ##
 
-Type-ahead-find is an extremely useful accessibility feature (a core functionality in major browsers like Firefox or Safari) which is not implemented in Chrome (nor planed to be). So, until Chromium developers come to their senses, we will have to use an extension.
+Type-ahead-find is an extremely useful accessibility feature (a core functionality in major browsers like Firefox or Safari) which is not implemented in Chrome (nor planed to be). 
 
-http://code.google.com/p/chrome-type-ahead/
+https://github.com/tokland/chrome-type-ahead/
 
 ## Blynx ##
 
@@ -22,25 +22,25 @@ https://github.com/tokland/blynx
 
 LangBots is a framework to make programmable bots fight in a battlefield. The framework itself is written in Python and Pygame, but participants may implement their bots in the programming language they like.
 
-http://code.google.com/p/langbots/
+https://github.com/tokland/langbots/
 
 ## PySheng ##
 
 PySheng downloads a book from Google Books and saves the PNG images for each page (and a unique PDF). It can be run either from the command-line or using a simple graphical interface. It should work out-of-the box for Unix systems (GNU/Linux, BSD) and (with minor modifications) for Windows.
 
-http://code.google.com/p/pysheng
+https://github.com/tokland/pysheng
 
 ## Youtube-upload ##
 
 Upload videos to [Youtube](http://youtube.com) from the command-line (splitting the video if necessary):
 
-http://code.google.com/p/youtube-upload
+https://github.com/tokland/youtube-upload
 
 ## Spynner ##
 
 Programmatic web browser module for Python with Javascript/AJAX support based upon the QtWebKit framework.
 
-http://code.google.com/p/spynner/
+https://github.com/tokland/spynner/
 
 ## Simple subtitles Python library ##
 
@@ -52,18 +52,11 @@ $ python subtitles.py 25/23.976 file.srt
 
 http://code.google.com/p/tokland/source/browse/trunk/subtitles
 
-
-## Sudoku solver ##
-
-Yet another brute-force sudoku solver, but written following Functional Programming paradigm:
-
-http://code.google.com/p/tokland/source/browse/#svn/trunk/sudoku
-
 ## Hotkeys for the X-Window ##
 
 Xhotkeys provides a simple and easily configurable hotkey launcher for the X-Window System, binding keys and mouse buttons to configurable commands. It should work on all desktops (Gnome, KDE, ...) available for the GNU/Linux operating system. Configuration files can be modified manually or using a graphical GTK+ configurator.
 
-http://xhotkeys.googlecode.com
+https://github.com/tokland/xhotkeys
 
 ## Asterisk Phonepatch ##
 
@@ -82,12 +75,6 @@ http://tokland.googlecode.com/svn/trunk/rpn/rpn.py
 Extract/rip audio tracks from a CD (people used to do that, before the P2P era) with song titles obtained from [Gracenote](http://www.gracenote.com) (formerly CDDB).
 
 http://tokland.googlecode.com/svn/trunk/cd2ogg/cd2ogg.py
-
-## Automatic SSH backlinks ##
-
-The SSH protocol is very useful to create secure port-forwarding between computers. If you need permanent SSH links (typically with some forwarded ports), sshlink may be useful to you.
-
-http://www.nongnu.org/sshlink/
 
 ## Simple math game solver ##
 
@@ -110,13 +97,7 @@ The [Euler Project](http://www.projecteuler.org) proposes some mathematical prob
 
 http://pyeuler.wikidot.com
 
-http://github.com/tokland/pyeuler
-
-## Uya Wifi router web interface ##
-
-OSPF Router Configurator with a web interface developed with CherryPy.
-
-http://code.google.com/p/uya/
+https://github.com/tokland/pyeuler
 
 ## UTM converter ##
 
@@ -129,12 +110,6 @@ http://tokland.googlecode.com/svn/trunk/utm/utm.py
 Simple script to Detect and colorize regular expressions in files or standard input:
 
 http://code.google.com/p/tokland/source/browse/trunk/colorize/colorize.py
-
-## Python FAQ ##
-
-I mantain the official FAQ page for [Python-es](http://listas.aditel.org/listinfo/python-es) mailing list.
-
-http://python-es-faq.wikidot.com/
 
 # Ruby #
 
@@ -165,12 +140,6 @@ This seems to be a hole in the otherwise extremely complete UNIX toolset: a comm
 http://code.google.com/p/tokland/source/browse/trunk/tools/loop.sh
 
 Very useful to make sure that calls to network-tools (rsync, wget, ...) really succeed.
-
-## Download from Google Books ##
-
-Downloads a book (that's it, all the images) of a book in Google Books.
-
-http://tokland.googlecode.com/svn/trunk/google-books/download_google_book.sh
 
 ## Bootstrap an Arch Linux ##
 
@@ -232,7 +201,7 @@ Download and process [DRAE](http://buscon.rae.es/draeI/) contents.
 
 Words list and definitions (HTML, SQL and Dictd files).
 
-(Spanish page) http://code.google.com/p/tokland/wiki/DiccionarioRAE
+(Spanish page) https://github.com/tokland/tokland/wiki/DiccionarioRAE
 
 ## My 2-cents in social programming sites ##
 
