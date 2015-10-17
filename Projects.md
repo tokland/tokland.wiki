@@ -50,7 +50,7 @@ Currently this module only scales (adjusts fps timing) for SRT subtitles. Useful
 $ python subtitles.py 25/23.976 file.srt
 ```
 
-http://code.google.com/p/tokland/source/browse/trunk/subtitles
+https://github.com/tokland/tokland/blob/master/subtitles/subtitle.py
 
 ## Hotkeys for the X-Window ##
 
@@ -68,19 +68,19 @@ http://www.nongnu.org/asterisk-phpatch
 
 A Python command-line interactive [Reverse Polish notation](http://en.wikipedia.org/wiki/Reverse_Polish_notation) calculator:
 
-http://tokland.googlecode.com/svn/trunk/rpn/rpn.py
+https://github.com/tokland/tokland/blob/master/rpn/rpn.py
 
 ## Extract audio from a CD ##
 
 Extract/rip audio tracks from a CD (people used to do that, before the P2P era) with song titles obtained from [Gracenote](http://www.gracenote.com) (formerly CDDB).
 
-http://tokland.googlecode.com/svn/trunk/cd2ogg/cd2ogg.py
+https://github.com/tokland/tokland/blob/master/cd2ogg/cd2ogg.py
 
 ## Simple math game solver ##
 
 Given a bunch of numbers, and using the four basic operations (add, subtract, multiply, divide), find -or be as close as possible to- another given number. Spanish readers will recall it from the popular _Cifras y Letras_ TV quiz show.
 
-http://tokland.googlecode.com/svn/trunk/cifras/cifras.py
+https://github.com/tokland/tokland/blob/master/cifras/cifras.py
 
 ```
 $ python cifras.py 3 7 10 50 100 8 546 
@@ -89,13 +89,11 @@ $ python cifras.py 3 7 10 50 100 8 546
 
 Also, a Haskell implementation:
 
-http://tokland.googlecode.com/svn/trunk/cifras/cifras.hs
+https://github.com/tokland/tokland/blob/master/cifras/cifras.hs
 
 ## Pyeuler Project ##
 
 The [Euler Project](http://www.projecteuler.org) proposes some mathematical problems to be solved using any programming language. In this wiki, we see and discuss solutions using Python and functional programming. Python is not a functional-language, but it was interesting anyhow:
-
-http://pyeuler.wikidot.com
 
 https://github.com/tokland/pyeuler
 
@@ -103,13 +101,7 @@ https://github.com/tokland/pyeuler
 
 Python module to convert UTM to/from Latitude-Longitude coordinates.
 
-http://tokland.googlecode.com/svn/trunk/utm/utm.py
-
-## Colorize regular expressions in files ##
-
-Simple script to Detect and colorize regular expressions in files or standard input:
-
-http://code.google.com/p/tokland/source/browse/trunk/colorize/colorize.py
+https://github.com/tokland/tokland/blob/master/utm/utm.py
 
 # Ruby #
 
@@ -125,21 +117,15 @@ http://github.com/tokland/yaml2csv
 
 Bash command-line downloader and uploader for some of the most popular file sharing websites. It works on UNIX-like systems and currently supports Megaupload, Rapidshare, 2Shared, 4Shared, ZShare, Badongo and Mediafire:
 
-http://code.google.com/p/plowshare/
-
-## Megaupload downloader (free-download only) ##
-
-Standalone script to download from Megaupload (no account required).
-
-http://code.google.com/p/tokland/wiki/MegauploadDownloader
+https://github.com/mcrapet/plowshare
 
 ## Loop over a command ##
 
 This seems to be a hole in the otherwise extremely complete UNIX toolset: a command to loop over commands until they succeed. This is a simple Bash implementation of the tool:
 
-http://code.google.com/p/tokland/source/browse/trunk/tools/loop.sh
+https://github.com/tokland/tokland/blob/master/tools/loop.sh
 
-Very useful to make sure that calls to network-tools (rsync, wget, ...) really succeed.
+Very useful to make sure that calls to network tools (rsync, wget, ...) really succeed.
 
 ## Bootstrap an Arch Linux ##
 
@@ -151,26 +137,14 @@ https://github.com/tokland/arch-bootstrap
 
 Well, convert anything-that-mplayer-can-play to mp3.
 
-http://tokland.googlecode.com/svn/trunk/mp3/mplayer2mp3
-
-## Download BBC radio episodes ##
-
-Download radio episodes (they use Adobe Flash) from the BBC website.
-
-http://tokland.googlecode.com/svn/trunk/bbc/download_episode.sh
-
-## English pronunciation ##
-
-Play English words (and cache them) using [The Free Dictionary](http://www.thefreedictionary.com/) webpage.
-
-http://tokland.googlecode.com/svn/trunk/pronounciation/pronounce.sh
+https://github.com/tokland/tokland/blob/master/mp3/mplayer2mp3
 
 ## Convert FLAC+CUE or APE+CUE to FLAC ##
 
 Use this simple shell script to convert and split a unique, big APE or FLAC audio file
 to many [FLAC](http://en.wikipedia.org/wiki/Free_Lossless_Audio_Codec) files (the CUE file needed).
 
-http://tokland.googlecode.com/svn/trunk/flac/ape2flac
+https://github.com/tokland/tokland/blob/master/flac/ape2flac
 
 # Websites #
 
@@ -182,11 +156,6 @@ The Ruby module used to get Bicing Barcelona occupations is hosted in github:
 
 http://github.com/tokland/bicingbcn
 
-```
-$ gem sources -a http://gems.github.com # (you only have to do this once)
-$ sudo gem install tokland-bicingbcn
-```
-
 # Miscellaneous #
 
 ## Archlinux AUR ##
@@ -195,22 +164,10 @@ My packages at the Archlinux User Repository:
 
 http://aur.archlinux.org/packages.php?SeB=m&K=tokland
 
-## RAE Spanish dictionary ##
-
-Download and process [DRAE](http://buscon.rae.es/draeI/) contents.
-
-Words list and definitions (HTML, SQL and Dictd files).
-
-(Spanish page) https://github.com/tokland/tokland/wiki/DiccionarioRAE
-
 ## My 2-cents in social programming sites ##
 
 http://stackoverflow.com/users/188031
 
-http://snippets.dzone.com/user/tokland
-
 http://gist.github.com/tokland
 
 http://code.activestate.com/recipes/users/4173270/
-
-http://www.commandlinefu.com/commands/by/tokland
