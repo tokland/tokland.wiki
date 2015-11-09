@@ -47,7 +47,7 @@ Don't update them, just create new ones.
 
 No:
 
-```
+```ruby
 indexes = [1, 2, 3]
 indexes << 4
 indexes # [1, 2, 3, 4]
@@ -55,7 +55,7 @@ indexes # [1, 2, 3, 4]
 
 Yes:
 
-```
+```ruby
 indexes = [1, 2, 3]
 all_indexes = indexes + [4] # [1, 2, 3, 4]
 ```
@@ -64,7 +64,7 @@ all_indexes = indexes + [4] # [1, 2, 3, 4]
 
 No:
 
-```
+```ruby
 hash = {:a => 1, :b => 2}
 hash[:c] = 3
 hash
@@ -72,7 +72,7 @@ hash
 
 Yes:
 
-```
+```ruby
 hash = {:a => 1, :b => 2}
 new_hash = hash.merge(:c => 3) 
 ```
@@ -81,7 +81,7 @@ new_hash = hash.merge(:c => 3)
 
 No:
 
-```
+```ruby
 string = "hello"
 string.gsub!(/l/, 'z')
 string # "hezzo"
@@ -89,7 +89,7 @@ string # "hezzo"
 
 Yes:
 
-```
+```ruby
 string = "hello"
 new_string =  string.gsub(/l/, 'z') # "hezzo"
 ```
@@ -98,7 +98,7 @@ new_string =  string.gsub(/l/, 'z') # "hezzo"
 
 No:
 
-```
+```ruby
 output = []
 output << 1
 output << 2 if i_have_to_add_two
@@ -107,7 +107,7 @@ output << 3
 
 Yes:
 
-```
+```ruby
 output = [1, (2 if i_have_to_add_two), 3].compact
 ```
 
@@ -115,14 +115,14 @@ output = [1, (2 if i_have_to_add_two), 3].compact
 
 That's a common pattern we should avoid:
 
-```
+```ruby
 number = gets
 number = number.to_i
 ```
 
 While here we're not updating `number` but overriding the old variable, if updating variables is bad (from a FP perspective), so is overriding them. The principle is the same: once you write `number = gets`, `number` should have the same value for all the scope. If you want to apply some transformation, just use different names:
 
-```
+```ruby
 number_string = gets
 number = number_string.to_i
 ```
@@ -139,7 +139,7 @@ Ruby (along with Smalltalk and some others) is special in this regard, the facil
 
 No:
 
-```
+```ruby
 dogs = []
 ["milu", "rantanplan"].each do |name|
   dogs << name.upcase
@@ -149,7 +149,7 @@ dogs # => ["MILU", "RANTANPLAN"]
 
 Yes:
 
-```
+```ruby
 dogs = ["milu", "rantanplan"].map do |name|
   name.upcase
 end # => ["MILU", "RANTANPLAN"]
@@ -159,7 +159,7 @@ end # => ["MILU", "RANTANPLAN"]
 
 No:
 
-```
+```ruby
 dogs = []
 ["milu", "rantanplan"].each do |name|
   if name.size == 4
@@ -171,7 +171,7 @@ dogs # => ["milu"]
 
 Yes:
 
-```
+```ruby
 dogs = ["milu", "rantanplan"].select do |name|
   name.size == 4
 end # => ["milu"]
@@ -181,7 +181,7 @@ end # => ["milu"]
 
 No:
 
-```
+```ruby
 length = 0
 ["milu", "rantanplan"].each do |dog_name|
   length += dog_name.length
@@ -191,7 +191,7 @@ length # => 14
 
 Yes:
 
-```
+```ruby
 length = ["milu", "rantanplan"].inject(0) do |accumulator, dog_name|
   accumulator + dog_name.length
 end # => 14
@@ -199,7 +199,7 @@ end # => 14
 
 In this particular case, when there is a simple operation between accumulator and element, we don't need to write the block, just pass the symbol of the binary operation and the initial value:
 
-```
+```ruby
 length = ["milu", "rantanplan"].map(&:length).inject(0, :+) # 14
 ```
 
@@ -207,7 +207,7 @@ length = ["milu", "rantanplan"].map(&:length).inject(0, :+) # 14
 
 Imagine you don't want only the final result of a fold (the inject we saw before) but also the partial values. In imperative code you'd write:
 
-```
+```ruby
 lengths = [0]
 total_length = 0
 ["milu", "rantanplan"].each do |dog_name|
@@ -219,7 +219,7 @@ lengths # [0, 4, 14]
 
 In the functional world, Haskell calls it [scan](http://zvon.org/other/haskell/Outputprelude/scanl_f.html), C++ calls it [partial\_sum](http://www.cplusplus.com/reference/std/numeric/partial_sum/), Clojure calls it [reductions](http://clojuredocs.org/clojure_core/clojure.core/reductions). Ruby, surprisingly, has no such function, let's write our own. How about that:
 
-```
+```ruby
 lengths = ["milu", "rantanplan"].partial_inject(0) do |acc, dog_name|
   acc + dog_name.length
 end # [0, 4, 14]
@@ -227,7 +227,7 @@ end # [0, 4, 14]
 
 `Enumerable#partial_inject` can be written:
 
-```
+```ruby
 module Enumerable
   def partial_inject(initial_value, &block)
     inject([initial_value, [initial_value]]) do |(accumulated, output), element|
@@ -244,7 +244,7 @@ The details of the implementation are unimportant (note that I used `<<` for eff
 
 We see code like this all the time:
 
-```
+```ruby
 name = obj1.name
 name = obj2.name if !name
 name = ask_name if !name
@@ -252,13 +252,13 @@ name = ask_name if !name
 
 At this point you should feel uneasy with code like this (a variable has now this value, now this other one; the variable name being repeated everywhere, ...). A functional approach is shorter and clearer:
 
-```
+```ruby
 name = obj1.name || obj2.name || ask_name
 ```
 
 Another example with more complex conditions:
 
-```
+```ruby
 def get_best_object(obj1, obj2, obj3)
   return obj1 if obj1.price < 20
   return obj2 if obj2.quality > 3
@@ -268,7 +268,7 @@ end
 
 We are making the code harder to reader just to save some lines. Don't do that. This can be written as a more clear expression like this:
 
-```
+```ruby
 def get_best_object(obj1, obj2, obj3)
   if obj1.price < 20
     obj1
@@ -282,7 +282,7 @@ end
 
 Indeed, a bit more verbose, but the logic (now indented) is much more clear than a bunch of inline if/unless. As a rule of thumb, use inline conditionals only and only if you are doing a real side-effect, not variable assignations nor returns:
 
-```
+```ruby
 country = Country.find(1)
 country.invade if country.has_oil?
 # more code here
@@ -292,7 +292,7 @@ country.invade if country.has_oil?
 
 Vanilla Ruby has no direct translation from Enumerable to Hash (a sad flaw, in my opinion). That's why novices keep writing this terrible pattern (and how can you blame them?):
 
-```
+```ruby
 hash = {}
 input.each do |item|
   hash[item] = process(item)
@@ -302,7 +302,7 @@ hash
 
 This is hideous. Period. But is there anything better at hand? on the past the `Hash` constructor required a flatten collection of consecutive _key/value_ (ugh, a flatten array to describe a mapping? Lisp used to do this, but it's still ugly). Fortunately, latest versions of Ruby also take _key/value_ pairs, which makes much more sense (as the reverse operation of `hash.to_a`), and now you can write:
 
-```
+```ruby
 Hash[input.map do |item|
   [item, process(item)]
 end]
@@ -310,7 +310,7 @@ end]
 
 Not bad, but it kind of breaks the natural writing directionality. In Ruby we expect to write from left to right, calling methods for objects. While the "good" functional way is to use inject:
 
-```
+```ruby
 input.inject({}) do |hash, item|
   hash.merge(item => process(item))
 end
@@ -318,7 +318,7 @@ end
 
 We all agree this is still too verbose, so we better move it as a method in the module Enumerable, which is exactly what [Facets](https://github.com/rubyworks/facets) does. They call it `Enumerable#mash`:
 
-```
+```ruby
 module Enumerable
   def mash(&block)
     self.inject({}) do |output, item|
@@ -329,14 +329,14 @@ module Enumerable
 end
 ```
 
-```
+```ruby
 ["functional", "programming", "rules"].map { |s| [s, s.length] }.mash
 # {"rules"=>5, "programming"=>11, "functional"=>10}
 ```
 
 Or in a single step using mash using the optional block:
 
-```
+```ruby
 [["functional", "programming", "rules"].mash { |s| [s, s.length] }]
 # {"rules"=>5, "programming"=>11, "functional"=>10}
 ```
@@ -360,7 +360,7 @@ Rich Hickey, the creator of Clojure (a functional Lisp-dialect for the JVM), dis
 
 You may write this:
 
-```
+```ruby
 if found_dog == our_dog 
   name = found_dog.name
   message = "We found our dog #{name}!"
@@ -371,7 +371,7 @@ end
 
 However, control-structures (`if`, `while`, `case` and so on) also return an expression, so let's just write:
 
-```
+```ruby
 message = if found_dog == my_dog
   name = found_dog.name
   "We found our dog #{name}!"
@@ -384,7 +384,7 @@ It's not only that we don't repeat the variable name `message`, also the intent 
 
 Another advantage, FP code, being expressions, can be used to build data:
 
-```
+```ruby
 {
   :name => "M.Cassatt",
   :paintings => paintings.select { |p| p.author == "M.Cassatt" },
@@ -401,7 +401,7 @@ However, in certain circumstances recursion is still valid and usable, even if a
 
 To enable TCO in MRI-1.9:
 
-```
+```ruby
 RubyVM::InstructionSequence.compile_option = {
   :tailcall_optimization => true,
   :trace_instruction => false,
@@ -410,7 +410,7 @@ RubyVM::InstructionSequence.compile_option = {
 
 Simple example:
 
-```
+```ruby
 module Math
   def self.factorial_tco(n, acc=1)
     n < 1 ? acc : factorial_tco(n-1, n*acc)
@@ -420,7 +420,7 @@ end
 
 You still can use it when the recursion-depth is very unlikely to be large:
 
-```
+```ruby
 class Node
   has_many :children, :class_name => "Node"
 
@@ -440,7 +440,7 @@ Ruby uses, basically, eager evaluation (though as many other languages, it does 
 
 Also, enumerators are available from Ruby 1.9 (use _backports_ for 1.8) and they provide a clean interface for defining lazy enumerables. The classical example is to build a numerator that returns _all_ the natural numbers:
 
-```
+```ruby
 require 'backports' # needed only for 1.8
 natural_numbers = Enumerator.new do |yielder|
   number = 1
@@ -453,7 +453,7 @@ end
 
 Which could be re-written in a more functional spirit:
 
-```
+```ruby
 natural_numbers = Enumerator.new do |yielder|
   (1..1.0/0).each do |number|
     yielder.yield number
@@ -461,14 +461,14 @@ natural_numbers = Enumerator.new do |yielder|
 end
 ```
 
-```
+```ruby
 natural_numbers.take(10)
 # [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 ```
 
 Now, try to do a `map` on `natural_numbers`, what happens? it never ends. Standard enumerable methods (map, select, etc) return an array so they  won't work if the input is an infinite stream. Let's extend the `Enumerator` class, for example with this lazy `Enumerator#map`:
 
-```
+```ruby
 class Enumerator
   def map(&block)
     Enumerator.new do |yielder|
@@ -482,7 +482,7 @@ end
 
 And now we can do a map on our stream of all natural numbers:
 
-```
+```ruby
 natural_numbers.map { |x| 2*x }.take(10)
 # [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
 ```
@@ -491,7 +491,7 @@ Enumerators are great as building blocks of lazy behaviors, but you can use libr
 
 https://github.com/yhara/enumerable-lazy
 
-```
+```ruby
 require 'enumerable/lazy'
 (1..1.0/0).lazy.map { |x| 2*x }.take(10).to_a
 # [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
@@ -503,13 +503,13 @@ require 'enumerable/lazy'
 
 2. Not so obvious: Lazy evaluation makes possible to write code that does not know (not want to know) more that it needs to. Let's see an example: you wrote a solver of some kind that yields infinite number of solutions, but at some point you only want to get the first 10. You'd write something like:
 
-```
+```ruby
 solver(input, :max => 10) 
 ```
 
 When you are working with lazy structures there is no need to say when to stop. The caller decides how many values it wants. The code becomes simplier and the responsibility goes where it should be, to the caller:
 
-```
+```ruby
 solver(input).take(10)
 ```
 
@@ -517,13 +517,13 @@ solver(input).take(10)
 
 Exercise: "What's the sum of the first 10 natural number whose square value is divisible by 5?".
 
-```
+```ruby
 Integer::natural.select { |x| x**2 % 5 == 0 }.take(10).inject(:+) #=> 275
 ```
 
 Let's compare it with the equivalent imperative version:
 
-```
+```ruby
 n, num_elements, sum = 1, 0, 0
 while num_elements < 10
   if n**2 % 5 == 0
