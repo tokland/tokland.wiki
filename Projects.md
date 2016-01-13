@@ -1,18 +1,16 @@
 Those are some of the projects and scripts I've developed over the years. Unless specified all this software is licensed under the GNU General Public License (GNU-GPL) v3. Feedback is appreciated: tokland AT gmail.com
 
-
-
 # Javascript #
 
 ## Type-ahead-find extension for Chrome/Chromium ##
 
-Type-ahead-find is an extremely useful accessibility feature (a core functionality in major browsers like Firefox or Safari) which is not implemented in Chrome (nor planed to be). 
+Type-ahead-find extension for Chrome: 
 
 https://github.com/tokland/chrome-type-ahead/
 
 ## Blynx ##
 
-Blynx is a functional statically-typed language that transcompiles to Javascript. State: in development (alpha ~ Jan/2013)
+Blynx is a functional statically-typed language that transcompiles to Javascript. 
 
 https://github.com/tokland/blynx
 
@@ -150,7 +148,7 @@ https://github.com/tokland/tokland/blob/master/flac/ape2flac
 
 ## BicingInfo ##
 
-An email & SMS alarms Rails website for [Bicing Barcelona](http://www.bicing.com/).
+An email & SMS alarms Rails website for [Bicing Barcelona](http://www.bicing.com/). [NOT MAINTAINED]
 
 The Ruby module used to get Bicing Barcelona occupations is hosted in github:
 
