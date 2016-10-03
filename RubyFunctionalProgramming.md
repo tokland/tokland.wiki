@@ -341,7 +341,7 @@ Or in a single step using mash using the optional block:
 # {"rules"=>5, "programming"=>11, "functional"=>10}
 ```
 
-## OOP and funcional programming ##
+## OOP and functional programming ##
 
 Joe Armstrong (the creator of Erlang) discussed in "Coders At work" about the reusability of Object-Oriented Programming:
 
