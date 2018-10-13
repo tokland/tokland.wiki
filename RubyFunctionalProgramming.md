@@ -272,7 +272,6 @@ country = Country.find(1)
 country.invade if country.has_oil?
 # more code here
 ```
-### How to create a hash from an enumerable ###
 
 ## OOP and functional programming ##
 
